@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Placement Desk</title><link rel="stylesheet" href="style.css?v=2">
+<title>Placement Desk</title><link rel="stylesheet" href="style.css?v=3">
 <main><header><div><h1><i>◩</i> Placement Desk</h1><p>Recruitment workspace</p></div>
-<div><button id="export">Export JSON</button> <button class="primary" id="add">＋ Add application</button></div></header>
+<div><button id="commands">⌘ Commands</button> <button id="export">Export JSON</button> <button class="primary" id="add">＋ Add application</button></div></header>
 <div class="work"><div id="insights"></div><div class="workspace"><div class="row"><h2>Application pipeline</h2><button id="layout">Card view</button></div><section class="hero" id="stats"></section><div id="message" role="alert"></div>
 <nav><input id="search" type="search" placeholder="Search roles, companies, notes…" aria-label="Search roles, companies, notes…"><select id="filter" aria-label="Stage"><option>All stages</option><option>Saved</option><option>Applied</option><option>Interview</option><option>Offer</option><option>Closed</option></select><button id="urgent">Due now</button></nav>
 <section id="list" class="grid compact"></section><button id="demo">Load sample applications</button>
@@ -15,4 +15,4 @@
 <label>Notes<input name="notes" type="text" maxlength="140" ></label>
 
 <div class="row"><button type="button" id="cancel">Cancel</button><button class="primary">Save application</button></div></form></dialog>
-<script src="logic.js"></script><script src="app.js?v=2"></script></html>
+<dialog id="palette" class="experience" aria-label="Commands"><div class="row"><input id="query" autocomplete="off" aria-label="Find a command or application" placeholder="Search actions, companies or roles…" autofocus><button id="dismiss">Esc</button></div><div id="choices"></div><div class="hint">↑ ↓ Navigate　 ↵ Select　 Ctrl / ⌘ K to open</div></dialog><script src="logic.js"></script><script async src="https://cdn.jsdelivr.net/gh/greensock/GSAP@3.13.0/dist/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous"></script><script src="app.js?v=3"></script></html>

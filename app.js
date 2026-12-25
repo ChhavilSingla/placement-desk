@@ -108,8 +108,83 @@ el('layout').onclick=()=>{
   el('layout').textContent=el('list').classList.toggle('compact')?'Card view':'List view'
 }
 document.addEventListener('keydown',e=>{
-  if(el('modal').open||e.ctrlKey||e.altKey||e.metaKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return
+  if(el('palette').open||el('modal').open||e.ctrlKey||e.altKey||e.metaKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return
   if(e.key==='/'){e.preventDefault();el('search').focus()}
   if(e.key.toLowerCase()==='n'){e.preventDefault();openEditor()}
 })
 start().catch(()=>el('message').textContent='Could not load records. Check the local server.')
+
+// Optional animation layer. The controls also work offline.
+const still=matchMedia('(prefers-reduced-motion: reduce)')
+function revealPanel(panel){
+  panel.showModal()
+  if(!still.matches && window.gsap){
+    gsap.fromTo(panel,{y:20,scale:.97,opacity:0},{y:0,scale:1,opacity:1,duration:.34,ease:'power3.out',overwrite:true,clearProps:'transform,opacity'})
+    gsap.fromTo(Array.from(panel.querySelectorAll('.step')).slice(0,7),{y:12,opacity:0},{y:0,opacity:1,stagger:.055,delay:.08,duration:.3,overwrite:true,clearProps:'transform,opacity'})
+  }
+}
+
+const menu=el('palette')
+let choices=[],cursor=0
+function displayChoices(){
+  const query=el('query').value.trim().toLowerCase()
+  const available=[
+    ['New application','Create',()=>openEditor()],
+    [el('layout').textContent,'Switch layout',()=>el('layout').click()],
+    [el('urgent').textContent,'Filter',()=>el('urgent').click()],
+    ...['All stages',...stages].map(stage=>[stage,'Show stage',()=>{
+      el('filter').value=stage
+      el('search').value=''
+      urgent=false
+      el('urgent').textContent='Due now'
+      render()
+    }]),
+    ...rows.map(row=>[row.company+' · '+row.role,'Edit application',()=>openEditor(row)])
+  ]
+  choices=available.filter(([title,group])=>(title+' '+group).toLowerCase().includes(query))
+  cursor=0
+  el('choices').innerHTML=choices.map(([title,group],i)=>
+    `<button class="step" data-choice="${i}"><span>${safe(title)}</span><small>${group}</small></button>`
+  ).join('')||'<p>No matches. Try a company or stage.</p>'
+  highlight()
+}
+function highlight(){
+  Array.from(el('choices').children).forEach((item,i)=>item.classList.toggle('current',i===cursor))
+  el('choices').children[cursor]?.scrollIntoView({block:'nearest'})
+}
+function executeChoice(i){
+  if(!choices[i])return
+  menu.close()
+  choices[i][2]()
+}
+el('commands').onclick=()=>{
+  el('query').value=''
+  displayChoices()
+  revealPanel(menu)
+  el('query').focus()
+  el('choices').scrollTop=0
+}
+el('dismiss').onclick=()=>menu.close()
+el('query').oninput=displayChoices
+el('choices').onclick=e=>{
+  const button=e.target.closest('button')
+  if(button)executeChoice(Number(button.dataset.choice))
+}
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!el('modal').open){
+    e.preventDefault()
+    menu.open?menu.close():el('commands').click()
+  }
+})
+menu.onkeydown=e=>{
+  if(!choices.length)return
+  if(['ArrowDown','ArrowUp'].includes(e.key)){
+    e.preventDefault()
+    cursor=(cursor+(e.key==='ArrowDown'?1:-1)+choices.length)%choices.length
+    el('query').focus()
+    highlight()
+  }else if(e.key==='Enter'&&e.target===el('query')){
+    e.preventDefault()
+    executeChoice(cursor)
+  }
+}

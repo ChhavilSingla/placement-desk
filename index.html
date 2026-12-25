@@ -1,13 +1,12 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Placement Desk</title><link rel="stylesheet" href="style.css">
-<main><header><div><h1>◩ Placement Desk</h1><p>Track applications, next steps and interview preparation.</p></div>
+<main><header><div><h1><i>◩</i> Placement Desk</h1><p>Recruitment workspace</p></div>
 <div><button id="export">Export JSON</button> <button class="primary" id="add">＋ Add application</button></div></header>
-<section class="hero" id="stats"></section><div id="message" role="alert"></div>
-<div id="insights"></div>
-<nav><input id="search" type="search" placeholder="Search applications" aria-label="Search applications"><select id="filter" aria-label="Stage"><option>All stages</option><option>Saved</option><option>Applied</option><option>Interview</option><option>Offer</option><option>Closed</option></select><button id="urgent">Due now</button></nav>
-<section id="list" class="grid"></section><button id="demo">Load sample applications</button>
-<footer>Personal workspace · Data stays on this device · Export a copy before clearing browser storage</footer>
+<div class="work"><div id="insights"></div><div class="workspace"><div class="row"><h2>Application pipeline</h2><button id="layout">Card view</button></div><section class="hero" id="stats"></section><div id="message" role="alert"></div>
+<nav><input id="search" type="search" placeholder="Search roles, companies, notes…" aria-label="Search roles, companies, notes…"><select id="filter" aria-label="Stage"><option>All stages</option><option>Saved</option><option>Applied</option><option>Interview</option><option>Offer</option><option>Closed</option></select><button id="urgent">Due now</button></nav>
+<section id="list" class="grid compact"></section><button id="demo">Load sample applications</button>
+</div></div><footer>Personal workspace · Data stays on this device · Export a copy before clearing browser storage</footer>
 </main><dialog id="modal"><form id="form"><h2>Application details</h2><label>Company<input name="company" type="text" maxlength="140" required></label>
 <label>Role<input name="role" type="text" maxlength="140" required></label>
 <label>Stage<select name="stage"><option>Saved</option><option>Applied</option><option>Interview</option><option>Offer</option><option>Closed</option></select></label>

@@ -72,16 +72,23 @@ function render(){
   const today=day()
   const totals=breakdown(rows)
   stats([['Active applications',rows.filter(active).length],['Due now',shortlist(rows,today,'','All stages',true).length],['Offers',totals[3]]])
-  el('insights').innerHTML='<aside class="row">'+stages.map((s,i)=>`<div>${s} · ${totals[i]}<br><progress max="${rows.length||1}" value="${totals[i]}"></progress></div>`).join('')+'</aside><br>'
+  const stageButton=(s,n,i)=>`<button style="--dot:${colors[i]}" aria-pressed="${el('filter').value===s}" data-stage="${s}">${s}<b>${n}</b></button>`
+  el('insights').innerHTML='<h3>Stages</h3>'+stageButton('All stages',rows.length,5)+stages.map((s,i)=>stageButton(s,totals[i],i)).join('')+
+    '<p>Shortcuts</p><p><kbd>/</kbd> Search</p><p><kbd>N</kbd> New application</p>'
+  el('urgent').setAttribute('aria-pressed',urgent)
   const matches=shortlist(rows,today,el('search').value,el('filter').value,urgent)
   el('list').innerHTML=matches.map(r=>`<article>
-    <div class="row"><small>${safe(r.stage)}</small><small class="${active(r)&&r.date<=today?'late':''}">${safe(r.date)}</small></div>
-    <h3>${safe(r.company)}</h3><p>${safe(r.role)}</p><b>${safe(r.action)}</b><p>${safe(r.notes)}</p>
+    <div class="row"><select class="move" style="color:${colors[stages.indexOf(r.stage)]}" aria-label="Stage for ${safe(r.company)}" data-move="${r.id}">${stages.map(s=>`<option ${s===r.stage?'selected':''}>${s}</option>`).join('')}</select><small class="${active(r)&&r.date<=today?'late':''}">${safe(r.date)}</small></div>
+    <div class="company"><i>${safe(r.company.slice(0,1).toUpperCase())}</i><div><h3>${safe(r.company)}</h3><p>${safe(r.role)}</p></div></div><div class="next"><b>${safe(r.action)}</b><p>${safe(r.notes)}</p></div>
     <details><summary>Interview prep · ${(r.done||[]).length}/3</summary>
     ${prep.map((task,i)=>`<label><input style="width:auto;display:inline" type="checkbox" data-id="${r.id}" value="${i}" ${r.done?.includes(i)?'checked':''}> ${task}</label>`).join('')}</details>
     ${actions(r)}</article>`).join('')||'<p>No matching applications. Add one or change your filters.</p>'
 }
 el('list').onchange=e=>{
+  if(e.target.dataset.move){
+    rows.find(r=>r.id===e.target.dataset.move).stage=e.target.value
+    return save()
+  }
   const box=e.target, r=rows.find(x=>x.id===box.dataset.id)
   r.done=(r.done||[]).filter(i=>i!==Number(box.value))
   if(box.checked) r.done.push(Number(box.value))
@@ -92,4 +99,17 @@ el('list').onchange=e=>{
 el('filter').onchange=render
 el('search').oninput=render
 el('urgent').onclick=()=>{urgent=!urgent;el('urgent').textContent=urgent?'Show all dates':'Due now';render()}
+const colors=['#bdbdcf','#82bbff','#c2a6ff','#79e9b4','#ff967f','#f4f5fe']
+el('insights').onclick=e=>{
+  const stage=e.target.closest('button')?.dataset.stage
+  if(stage){el('filter').value=stage;render()}
+}
+el('layout').onclick=()=>{
+  el('layout').textContent=el('list').classList.toggle('compact')?'Card view':'List view'
+}
+document.addEventListener('keydown',e=>{
+  if(el('modal').open||e.ctrlKey||e.altKey||e.metaKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return
+  if(e.key==='/'){e.preventDefault();el('search').focus()}
+  if(e.key.toLowerCase()==='n'){e.preventDefault();openEditor()}
+})
 start().catch(()=>el('message').textContent='Could not load records. Check the local server.')

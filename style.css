@@ -14,3 +14,53 @@ progress{width:100%;accent-color:var(--accent)}footer{padding:20px 0}nav{justify
 #message{color:#ac3c21}
 @media(max-width:850px){.grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.grid{grid-template-columns:1fr}.hero{padding:15px;gap:8px;font-size:12px}.hero b{font-size:19px}header button{padding:8px}nav input{flex-basis:100%}}
+
+/* Interaction and accessibility */
+button,select,input,article,aside{transition:transform .2s,background-color .2s,border-color .2s,box-shadow .2s}
+button:not(:disabled):hover{transform:translateY(-2px)}
+button:not(:disabled):active{transform:scale(.96)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #279cdf;outline-offset:3px}
+@keyframes arrive{from{opacity:0;transform:translateY(9px)}}
+@keyframes fade{from{opacity:0}}
+main,dialog[open],.session,article,aside{animation:arrive .38s ease-out backwards}
+dialog::backdrop{animation:fade .24s}
+article:nth-child(2),.session:nth-child(2){animation-delay:45ms}
+article:nth-child(3),.session:nth-child(3){animation-delay:90ms}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+:root{color-scheme:dark}
+body{background:radial-gradient(ellipse at top right,#242440,transparent 55%) #0e1017;min-height:100vh;color:#f3f3ff;--ink:#a991ff;font-size:14px}
+main{width:min(1370px,94%)}
+header{border-bottom:1px solid #292b39;padding-bottom:22px}
+header p{display:none}
+i{display:inline-grid;place-items:center;background:linear-gradient(135deg,#c0abff,#785ce2);font:700 20px system-ui;color:#17122d;border-radius:9px;width:36px;height:36px;flex:none}
+h1,h2{font-size:21px;letter-spacing:-.6px}
+button,input,select,article,dialog{background:#1a1d28;border-color:#303443;border-radius:9px}
+button{font-weight:500;padding:8px 13px}
+button.primary{color:#17122d;background:#b6a2ff;font-weight:700}
+button:hover,article:hover{border-color:#7668be;box-shadow:0 4px 24px #06060a26}
+p,footer,summary{color:#b2b6cc}
+.work{display:grid;grid-template-columns:190px 1fr;gap:32px;padding:28px 0}
+.workspace{min-width:0}
+#insights h3,#insights p:first-of-type{text-transform:uppercase;font:600 11px system-ui;letter-spacing:2px;margin:14px 10px;color:#a3a7c1}
+#insights p:first-of-type{margin-top:50px}
+#insights p{margin:12px}
+kbd{display:inline-block;min-width:22px;text-align:center;border:1px solid #47495a;border-radius:5px}
+#insights button{display:flex;align-items:center;gap:10px;background:transparent;border:0;width:100%;padding:12px}
+#insights button:before{content:'';width:8px;height:8px;background:var(--dot);border-radius:50%}
+#insights b{margin-left:auto;color:#c9c5dc}
+#insights button:hover,#insights button[aria-pressed=true],#urgent[aria-pressed=true]{background:#30294b;color:#d7cbff}
+.hero{background:transparent;padding:0;margin:20px 0;color:#c1c4da}
+.hero div{padding:16px 20px;background:linear-gradient(115deg,#212234,#181a24);border:1px solid #303345;border-radius:12px}
+.hero b{color:#b9a6ff}.hero div:nth-child(2) b{color:#ffb87f}.hero div:last-child b{color:#74e4b5}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr))}
+article{background:#171923;border-radius:14px}
+.company{display:flex;gap:12px;align-items:center}.company div{min-width:0}
+.company i{background:#31324b;color:#ccbcff}
+.move,small{background:#242839;color:#bbc2db;font-size:13px;padding:6px}
+small.late{background:#482d32;color:#ffb09e}
+summary{cursor:pointer}details{padding-top:10px;border-top:1px solid #333545}
+input[type=checkbox]{accent-color:#b096ff}
+.compact{grid-template-columns:1fr;gap:8px}
+@media(min-width:980px){.compact article{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:10px 20px;align-items:center;padding:16px}.compact article>*{margin:0}.compact .company{grid-area:1/1}.compact .next{grid-area:1/2}.compact details{grid-column:1/-1;grid-row:2}.compact article>.row:first-child{justify-content:start}}
+@media(max-width:820px){.work{display:block;padding-top:10px}#insights{display:flex;overflow:auto;margin-bottom:20px}#insights button{white-space:nowrap;padding:9px}#insights p,#insights h3{display:none}.hero{gap:6px;font-size:12px}.hero div{padding:11px}.hero b{font-size:24px}h2{font-size:18px}}

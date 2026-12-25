@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Placement Desk</title><link rel="stylesheet" href="style.css">
+<main><header><div><h1>◩ Placement Desk</h1><p>Track applications, next steps and interview preparation.</p></div>
+<div><button id="export">Export JSON</button> <button class="primary" id="add">＋ Add application</button></div></header>
+<section class="hero" id="stats"></section><div id="message" role="alert"></div>
+<div id="insights"></div>
+<nav><input id="search" type="search" placeholder="Search applications" aria-label="Search applications"><select id="filter" aria-label="Stage"><option>All stages</option><option>Saved</option><option>Applied</option><option>Interview</option><option>Offer</option><option>Closed</option></select><button id="urgent">Due now</button></nav>
+<section id="list" class="grid"></section><button id="demo">Load sample applications</button>
+<footer>Personal workspace · Data stays on this device · Export a copy before clearing browser storage</footer>
+</main><dialog id="modal"><form id="form"><h2>Application details</h2><label>Company<input name="company" type="text" maxlength="140" required></label>
+<label>Role<input name="role" type="text" maxlength="140" required></label>
+<label>Stage<select name="stage"><option>Saved</option><option>Applied</option><option>Interview</option><option>Offer</option><option>Closed</option></select></label>
+<label>Next action<input name="action" type="text" maxlength="140" required></label>
+<label>Follow-up date<input name="date" type="date" maxlength="140" required></label>
+<label>Notes<input name="notes" type="text" maxlength="140" ></label>
+
+<div class="row"><button type="button" id="cancel">Cancel</button><button class="primary">Save application</button></div></form></dialog>
+<script src="logic.js"></script><script src="app.js"></script></html>

@@ -1,0 +1,7 @@
+const {shortlist,breakdown}=require('./logic')
+const test=require('node:test'),assert=require('node:assert/strict')
+const rows=['Offer','Interview','Applied','Closed'].map((stage,i)=>({stage,date:'2027-01-0'+(4-i),company:'Team '+i}))
+test('expired closed roles are excluded from alerts',()=>assert.deepEqual(shortlist(rows,'2027-01-02','','All stages',true),[rows[2]]))
+test('case-insensitive search with stage filter',()=>assert.deepEqual(shortlist(rows,'','TEAM','Interview'),[rows[1]]))
+test('nearest active deadline first',()=>assert.equal(shortlist(rows,'')[0],rows[2]))
+test('counts sum to all records',()=>assert.deepEqual(breakdown(rows),[0,1,1,1,1]))
